@@ -48,14 +48,16 @@ export function PantryProvider({ children }) {
     setDbError('');
     try {
       const res = await fetch('/api/items');
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      setMealPlans(Array.isArray(data?.mealPlans) ? data.mealPlans : []);
+      setShoppingList(Array.isArray(data?.shoppingList) ? data.shoppingList : []);
       if (!res.ok) {
-        throw new Error(data.error || 'Failed to load planner data.');
+        throw new Error(data?.error || `Failed to load planner data (${res.status}).`);
       }
-      setMealPlans(Array.isArray(data.mealPlans) ? data.mealPlans : []);
-      setShoppingList(Array.isArray(data.shoppingList) ? data.shoppingList : []);
     } catch (err) {
-      setDbError(err.message || 'Unable to connect to database.');
+      setMealPlans((prev) => (Array.isArray(prev) ? prev : []));
+      setShoppingList((prev) => (Array.isArray(prev) ? prev : []));
+      setDbError(err?.message || 'Unable to connect to database.');
     } finally {
       setLoadingDb(false);
     }

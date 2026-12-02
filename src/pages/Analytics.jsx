@@ -38,6 +38,12 @@ export default function Analytics() {
   const [clearingBought, setClearingBought] = useState(false);
   const [actionError, setActionError] = useState('');
 
+  const safeMealPlans = useMemo(() => (Array.isArray(mealPlans) ? mealPlans : []), [mealPlans]);
+  const safeShoppingList = useMemo(
+    () => (Array.isArray(shoppingList) ? shoppingList : []),
+    [shoppingList]
+  );
+
   const handleToggleMealStatus = async (meal) => {
     const nextStatus = meal.status === 'Cooked' ? 'Planned' : 'Cooked';
     setBusyId(`meal-${meal.id}`);
@@ -52,8 +58,8 @@ export default function Analytics() {
           status: nextStatus,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to update meal status.');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Failed to update meal status (${res.status}).`);
       await refreshData();
       notify('success', `Marked "${meal.recipe_title}" as ${nextStatus}.`);
     } catch (err) {
@@ -71,8 +77,8 @@ export default function Analytics() {
       const res = await fetch(`/api/items?type=meal_plan&id=${id}`, {
         method: 'DELETE',
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to delete meal.');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Failed to delete meal (${res.status}).`);
       await refreshData();
       notify('success', 'Removed meal from weekly planner.');
     } catch (err) {
@@ -96,8 +102,8 @@ export default function Analytics() {
           bought: !item.bought,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to update shopping item.');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Failed to update shopping item (${res.status}).`);
       await refreshData();
       notify(
         'success',
@@ -120,8 +126,8 @@ export default function Analytics() {
       const res = await fetch('/api/items?type=shopping_item&clearBought=true', {
         method: 'DELETE',
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to clear bought items.');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Failed to clear bought items (${res.status}).`);
       await refreshData();
       notify('success', 'Cleared bought items from shopping list.');
     } catch (err) {
@@ -137,12 +143,12 @@ export default function Analytics() {
     let totalMissing = 0;
     let totalSavings = 0;
 
-    for (const plan of mealPlans) {
-      const matchedArr = Array.isArray(plan.matched_ingredients) ? plan.matched_ingredients : [];
-      const missingArr = Array.isArray(plan.missing_ingredients) ? plan.missing_ingredients : [];
+    for (const plan of safeMealPlans) {
+      const matchedArr = Array.isArray(plan?.matched_ingredients) ? plan.matched_ingredients : [];
+      const missingArr = Array.isArray(plan?.missing_ingredients) ? plan.missing_ingredients : [];
       totalMatched += matchedArr.length;
       totalMissing += missingArr.length;
-      totalSavings += Number(plan.estimated_savings_inr) || 0;
+      totalSavings += Number(plan?.estimated_savings_inr) || 0;
     }
 
     const totalIngredients = totalMatched + totalMissing;
@@ -151,8 +157,8 @@ export default function Analytics() {
     const wastePreventedKg = Number((totalMatched * 0.18).toFixed(1));
 
     const dailySavingsData = DAYS_OF_WEEK.map((day) => {
-      const dayPlans = mealPlans.filter((p) => p.day_of_week === day);
-      const savings = dayPlans.reduce((sum, p) => sum + (Number(p.estimated_savings_inr) || 0), 0);
+      const dayPlans = safeMealPlans.filter((p) => p?.day_of_week === day);
+      const savings = dayPlans.reduce((sum, p) => sum + (Number(p?.estimated_savings_inr) || 0), 0);
       return {
         day: day.slice(0, 3),
         savings,
@@ -181,16 +187,16 @@ export default function Analytics() {
       donutData,
       hasIngredientData: totalIngredients > 0,
     };
-  }, [mealPlans]);
+  }, [safeMealPlans]);
 
   const sortedMeals = useMemo(() => {
     const order = new Map(DAYS_OF_WEEK.map((d, idx) => [d, idx]));
-    return [...mealPlans].sort(
-      (a, b) => (order.get(a.day_of_week) ?? 99) - (order.get(b.day_of_week) ?? 99)
+    return [...safeMealPlans].sort(
+      (a, b) => (order.get(a?.day_of_week) ?? 99) - (order.get(b?.day_of_week) ?? 99)
     );
-  }, [mealPlans]);
+  }, [safeMealPlans]);
 
-  const boughtCount = shoppingList.filter((i) => i.bought).length;
+  const boughtCount = safeShoppingList.filter((i) => i?.bought).length;
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
@@ -272,7 +278,7 @@ export default function Analytics() {
               ₹{metrics.totalSavings.toLocaleString('en-IN')}
             </p>
             <p className="text-xs text-[#080808]/55 tabular-nums">
-              Across {mealPlans.length} planned meal{mealPlans.length === 1 ? '' : 's'}
+              Across {safeMealPlans.length} planned meal{safeMealPlans.length === 1 ? '' : 's'}
             </p>
           </InteractiveCard>
         </StaggerItem>
@@ -400,7 +406,7 @@ export default function Analytics() {
           </div>
 
           <div className="bg-white border border-[#e0e0e0] rounded-xl p-4 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.06)]">
-            {shoppingList.length === 0 ? (
+            {safeShoppingList.length === 0 ? (
               <div className="py-8 text-center space-y-1">
                 <p className="text-sm font-bold text-[#080808]">Shopping list is clear</p>
                 <p className="text-xs text-[#080808]/60">
@@ -409,7 +415,7 @@ export default function Analytics() {
               </div>
             ) : (
               <ul className="divide-y divide-[#e0e0e0]">
-                {shoppingList.map((item) => {
+                {safeShoppingList.map((item) => {
                   const isBusy = busyId === `shop-${item.id}`;
                   return (
                     <li key={item.id} className="py-2.5 flex items-center justify-between gap-3">
@@ -465,14 +471,14 @@ export default function Analytics() {
         <h2 className="text-lg font-bold text-[#080808]">Zero-Waste &amp; Savings Breakdown</h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white border border-[#e0e0e0] rounded-xl p-5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.06)] space-y-4">
+          <div className="bg-white border border-[#e0e0e0] rounded-xl p-5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.06)] space-y-4 min-w-0">
             <div>
               <h3 className="text-sm font-bold text-[#080808]">Weekly Takeout Savings (₹)</h3>
               <p className="text-xs text-[#080808]/55">
                 Estimated savings per day from home-cooked planned meals
               </p>
             </div>
-            <div className="h-64 w-full">
+            <div className="h-64 w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={metrics.dailySavingsData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
@@ -492,14 +498,14 @@ export default function Analytics() {
             </div>
           </div>
 
-          <div className="bg-white border border-[#e0e0e0] rounded-xl p-5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.06)] space-y-4">
+          <div className="bg-white border border-[#e0e0e0] rounded-xl p-5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.06)] space-y-4 min-w-0">
             <div>
               <h3 className="text-sm font-bold text-[#080808]">Pantry Match Coverage Ratio</h3>
               <p className="text-xs text-[#080808]/55">
                 Ingredients already in your kitchen vs. missing items across planned meals
               </p>
             </div>
-            <div className="h-64 w-full flex items-center justify-center">
+            <div className="h-64 w-full min-w-0 flex items-center justify-center">
               {!metrics.hasIngredientData ? (
                 <p className="text-sm text-[#080808]/50">
                   Add a meal to your weekly plan to visualize ingredient coverage.

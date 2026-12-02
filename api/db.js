@@ -11,7 +11,10 @@ let poolInstance = null;
 let schemaPromise = null;
 
 export function getPool() {
-  const rawUrl = process.env.DATABASE_URL?.replace(/[\r\n]+/g, '').trim();
+  const rawUrl = (process.env.DATABASE_URL || '')
+    .trim()
+    .replace(/^['"]+|['"]+$/g, '')
+    .replace(/[\r\n\s]+/g, '');
   if (!rawUrl) {
     throw new Error('DATABASE_URL environment variable is not configured.');
   }
