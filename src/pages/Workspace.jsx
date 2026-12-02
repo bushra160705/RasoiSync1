@@ -236,13 +236,13 @@ export default function Workspace() {
   };
 
   return (
-    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <FadeInUp className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e0e0e0] pb-6">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-[#146ef5]">
             Pantry &amp; Recipe Finder
           </p>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#080808] mt-1">
+          <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#080808] mt-1">
             Match your shelf to real meals
           </h1>
         </div>
@@ -254,12 +254,14 @@ export default function Workspace() {
         </div>
       </FadeInUp>
 
-      <div className="flex flex-col lg:flex-row gap-6 items-start">
+      <div className="flex flex-col lg:flex-row gap-8 items-start">
         {/* Action Zone (35% on desktop / top on mobile) */}
-        <aside className="w-full lg:w-[35%] lg:sticky lg:top-24 bg-[#fafafa] border border-[#e0e0e0] rounded-xl p-5 space-y-6">
-          <div className="space-y-3">
+        <aside className="w-full lg:w-[35%] lg:sticky lg:top-24 bg-[#fafafa] border border-[#e0e0e0] rounded-[8px] p-6 space-y-6">
+          <div className="space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base font-bold text-[#080808]">Available Ingredients</h2>
+              <h2 className="font-display text-base font-bold text-[#080808]">
+                Available Ingredients
+              </h2>
               {selectedIngredients.length > 0 && (
                 <button
                   type="button"
@@ -274,18 +276,9 @@ export default function Workspace() {
 
             <button
               type="button"
-              onClick={handleSelectHostelStaples}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[4px] bg-[#146ef5] hover:bg-[#2f7bf6] text-white text-sm font-semibold transition-colors shadow-sm min-h-[44px]"
-            >
-              <Sparkles className="w-4 h-4" strokeWidth={1.75} />
-              <span>Select Hostel Staples</span>
-            </button>
-
-            <button
-              type="button"
               disabled={aiLoading}
               onClick={handleInventAiMeal}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[4px] bg-[#080808] hover:bg-[#080808]/90 disabled:opacity-60 text-white text-sm font-semibold transition-colors shadow-sm min-h-[44px]"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 h-[48px] rounded-[4px] bg-[#146ef5] hover:bg-[#2f7bf6] disabled:opacity-60 text-white text-sm font-medium transition-colors"
             >
               {aiLoading ? (
                 <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.75} />
@@ -293,6 +286,15 @@ export default function Workspace() {
                 <Wand2 className="w-4 h-4" strokeWidth={1.75} />
               )}
               <span>{aiLoading ? 'Inventing Recipe...' : 'Invent Zero-Waste Meal with AI'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSelectHostelStaples}
+              className="w-full inline-flex items-center justify-center gap-2 px-6 h-[48px] rounded-[4px] border border-[#e0e0e0] bg-white hover:bg-[#f3f3f3] text-[#080808] text-sm font-medium transition-colors"
+            >
+              <Sparkles className="w-4 h-4 text-[#146ef5]" strokeWidth={1.75} />
+              <span>Select Hostel Staples</span>
             </button>
 
             <div className="flex flex-wrap gap-2 pt-1">
@@ -304,9 +306,9 @@ export default function Workspace() {
                     type="button"
                     onClick={() => toggleIngredient(item)}
                     aria-pressed={active}
-                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold border transition-colors min-h-[44px] ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-colors min-h-[44px] ${
                       active
-                        ? 'bg-[#146ef5] text-white border-[#146ef5]'
+                        ? 'bg-[#080808] text-white border-[#080808]'
                         : 'bg-white text-[#080808] border-[#e0e0e0] hover:border-[#080808]/40'
                     }`}
                   >
@@ -324,11 +326,11 @@ export default function Workspace() {
                 onChange={(e) => setCustomInput(e.target.value)}
                 placeholder="Add custom item (e.g. Coriander)"
                 aria-label="Add custom pantry ingredient"
-                className="flex-1 min-w-0 px-3 py-2 rounded-[4px] border border-[#e0e0e0] bg-white text-sm text-[#080808] placeholder:text-[#080808]/40 focus:outline-none focus:border-[#146ef5] min-h-[44px]"
+                className="flex-1 min-w-0 px-3.5 h-[48px] rounded-[4px] border border-[#e0e0e0] bg-white text-sm text-[#080808] placeholder:text-[#080808]/40 focus:outline-none focus:border-[#146ef5]"
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-[4px] border border-[#e0e0e0] bg-white hover:bg-[#f3f3f3] text-sm font-semibold text-[#080808] min-h-[44px]"
+                className="inline-flex items-center justify-center gap-1 px-4 h-[48px] rounded-[4px] border border-[#e0e0e0] bg-white hover:bg-[#f3f3f3] text-sm font-medium text-[#080808]"
               >
                 <Plus className="w-4 h-4" strokeWidth={1.75} />
                 <span>Add</span>
@@ -336,7 +338,7 @@ export default function Workspace() {
             </form>
           </div>
 
-          <div className="border-t border-[#e0e0e0] pt-5 space-y-3">
+          <div className="border-t border-[#e0e0e0] pt-6 space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[#080808]/60">
               Cooking Time
             </h3>
@@ -361,7 +363,7 @@ export default function Workspace() {
             </div>
           </div>
 
-          <div className="border-t border-[#e0e0e0] pt-5 space-y-3">
+          <div className="border-t border-[#e0e0e0] pt-6 space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[#080808]/60">
               Dietary Preference
             </h3>
@@ -388,30 +390,32 @@ export default function Workspace() {
         </aside>
 
         {/* Live Data Zone (65% on desktop / bottom on mobile) */}
-        <section className="w-full lg:w-[65%] space-y-5">
+        <section className="w-full lg:w-[65%] space-y-6">
           {aiRecipe && (
             <FadeInUp>
-              <div className="bg-white border-2 border-[#146ef5]/40 rounded-xl p-5 shadow-[0_4px_20px_-2px_rgba(20,110,245,0.08)] space-y-4">
+              <div className="bg-white border border-[#146ef5] rounded-[8px] p-6 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-[#146ef5]/10 text-[#146ef5] border border-[#146ef5]/25">
+                      <span className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold bg-[#146ef5]/10 text-[#146ef5] border border-[#146ef5]/25">
                         <Wand2 className="w-3 h-3" strokeWidth={1.75} />
                         AI Zero-Waste Chef
                       </span>
-                      <span className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
+                      <span className="rounded-full px-3 py-1 text-xs font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
                         100% Pantry Match
                       </span>
                     </div>
-                    <h2 className="text-xl font-bold text-[#080808]">{aiRecipe.title}</h2>
+                    <h2 className="font-display text-xl font-bold text-[#080808]">
+                      {aiRecipe.title}
+                    </h2>
                   </div>
 
                   <div className="flex items-center gap-2 text-xs text-[#080808]/75 tabular-nums shrink-0">
-                    <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 bg-[#fafafa] border border-[#e0e0e0] font-semibold">
+                    <span className="inline-flex items-center gap-1 rounded-full px-3 py-1 bg-[#fafafa] border border-[#e0e0e0] font-semibold">
                       <Clock className="w-3.5 h-3.5 text-[#146ef5]" strokeWidth={1.75} />
                       {aiRecipe.cookTimeMins} mins
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 bg-[#fafafa] border border-[#e0e0e0] font-semibold">
+                    <span className="inline-flex items-center gap-1 rounded-full px-3 py-1 bg-[#fafafa] border border-[#e0e0e0] font-semibold">
                       Saves ₹{aiRecipe.estimatedSavingsInr}
                     </span>
                   </div>
@@ -419,19 +423,20 @@ export default function Workspace() {
 
                 <p className="text-sm text-[#080808]/75 leading-relaxed">{aiRecipe.steps}</p>
 
-                <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/25 px-3.5 py-2.5 flex items-start gap-2 text-xs text-emerald-800">
+                <div className="rounded-[8px] bg-[#fafafa] border border-[#e0e0e0] px-4 py-3 flex items-start gap-2.5 text-xs text-[#080808]/80">
                   <Leaf className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" strokeWidth={1.75} />
                   <span>
-                    <strong className="font-semibold">Zero-Waste Tip:</strong> {aiRecipe.zeroWasteTip}
+                    <strong className="font-semibold text-[#080808]">Zero-Waste Tip:</strong>{' '}
+                    {aiRecipe.zeroWasteTip}
                   </span>
                 </div>
 
-                <div className="pt-2 border-t border-[#e0e0e0] flex flex-col sm:flex-row sm:items-center gap-2">
+                <div className="pt-3 border-t border-[#e0e0e0] flex flex-col sm:flex-row sm:items-center gap-3">
                   <select
                     aria-label="Select day for AI recipe"
                     value={aiDay}
                     onChange={(e) => setAiDay(e.target.value)}
-                    className="px-3 py-2 rounded-[4px] border border-[#e0e0e0] bg-white text-xs font-semibold text-[#080808] focus:outline-none focus:border-[#146ef5] min-h-[44px]"
+                    className="px-3.5 h-[48px] rounded-[4px] border border-[#e0e0e0] bg-white text-xs font-semibold text-[#080808] focus:outline-none focus:border-[#146ef5]"
                   >
                     {DAYS_OF_WEEK.map((day) => (
                       <option key={day} value={day}>
@@ -443,7 +448,7 @@ export default function Workspace() {
                     type="button"
                     disabled={savingAi}
                     onClick={handleSaveAiMeal}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[4px] bg-[#146ef5] hover:bg-[#2f7bf6] disabled:opacity-50 text-white text-xs sm:text-sm font-semibold transition-colors min-h-[44px]"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-6 h-[48px] rounded-[4px] bg-[#146ef5] hover:bg-[#2f7bf6] disabled:opacity-50 text-white text-sm font-medium transition-colors"
                   >
                     <CalendarPlus className="w-4 h-4" strokeWidth={1.75} />
                     <span>{savingAi ? 'Saving...' : 'Save AI Meal to Weekly Plan'}</span>
@@ -454,15 +459,17 @@ export default function Workspace() {
           )}
 
           {computedRecipes.length === 0 ? (
-            <div className="bg-[#fafafa] border border-[#e0e0e0] rounded-xl p-10 text-center space-y-2">
+            <div className="bg-[#fafafa] border border-[#e0e0e0] rounded-[8px] p-12 text-center space-y-2">
               <ChefHat className="w-8 h-8 mx-auto text-[#080808]/40" strokeWidth={1.75} />
-              <p className="text-base font-bold text-[#080808]">No recipes match those filters</p>
+              <p className="font-display text-base font-bold text-[#080808]">
+                No recipes match those filters
+              </p>
               <p className="text-sm text-[#080808]/60">
                 Try switching cooking time to All or relaxing the dietary filter.
               </p>
             </div>
           ) : (
-            <StaggerList className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <StaggerList className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {computedRecipes.map((recipe) => {
                 const isBusy = busyRecipeId === recipe.id;
                 const matchBadgeClass =
@@ -470,18 +477,18 @@ export default function Workspace() {
                     ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/25'
                     : recipe.matchPct >= 40
                       ? 'bg-amber-500/10 text-amber-700 border-amber-500/25'
-                      : 'bg-rose-500/10 text-rose-700 border-rose-500/25';
+                      : 'bg-rose-500/10 text-[#d92d20] border-rose-500/25';
 
                 return (
                   <StaggerItem key={recipe.id}>
-                    <InteractiveCard className="p-5 h-full flex flex-col justify-between gap-4">
-                      <div className="space-y-3">
+                    <InteractiveCard className="p-6 h-full flex flex-col justify-between gap-5">
+                      <div className="space-y-4">
                         <div className="flex items-start justify-between gap-3">
                           <div>
                             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#080808]/50">
                               {recipe.dietaryTag}
                             </span>
-                            <h3 className="text-lg font-bold text-[#080808] leading-snug mt-0.5">
+                            <h3 className="font-display text-lg font-bold text-[#080808] leading-snug mt-0.5">
                               {recipe.title}
                             </h3>
                           </div>
@@ -492,22 +499,24 @@ export default function Workspace() {
                           </span>
                         </div>
 
-                        <p className="text-xs text-[#080808]/65 leading-relaxed">{recipe.steps}</p>
+                        <p className="text-xs sm:text-sm text-[#080808]/65 leading-relaxed">
+                          {recipe.steps}
+                        </p>
 
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#080808]/70 tabular-nums">
-                          <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-[#fafafa] border border-[#e0e0e0] font-medium">
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#080808]/75 tabular-nums">
+                          <span className="inline-flex items-center gap-1 rounded-full px-3 py-1 bg-[#fafafa] border border-[#e0e0e0] font-medium">
                             <Clock className="w-3.5 h-3.5 text-[#146ef5]" strokeWidth={1.75} />
                             {recipe.cookTimeMins} mins
                           </span>
-                          <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-[#fafafa] border border-[#e0e0e0] font-medium">
+                          <span className="inline-flex items-center gap-1 rounded-full px-3 py-1 bg-[#fafafa] border border-[#e0e0e0] font-medium">
                             Saves ₹{recipe.estimatedSavingsInr}
                           </span>
                         </div>
 
                         {/* Matched vs Missing */}
-                        <div className="space-y-2 pt-1">
+                        <div className="space-y-2.5 pt-1">
                           {recipe.matched.length > 0 && (
-                            <div className="space-y-1">
+                            <div className="space-y-1.5">
                               <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
                                 Matched ({recipe.matched.length})
                               </p>
@@ -525,15 +534,15 @@ export default function Workspace() {
                           )}
 
                           {recipe.missing.length > 0 && (
-                            <div className="space-y-1">
-                              <p className="text-[11px] font-semibold uppercase tracking-wider text-rose-700">
+                            <div className="space-y-1.5">
+                              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#d92d20]">
                                 Missing ({recipe.missing.length})
                               </p>
                               <div className="flex flex-wrap gap-1.5">
                                 {recipe.missing.map((ing) => (
                                   <span
                                     key={ing}
-                                    className="rounded-full px-2.5 py-0.5 text-xs font-semibold bg-rose-500/10 text-rose-700 border border-rose-500/25"
+                                    className="rounded-full px-2.5 py-0.5 text-xs font-semibold bg-rose-500/10 text-[#d92d20] border border-rose-500/25"
                                   >
                                     {ing}
                                   </span>
@@ -545,7 +554,7 @@ export default function Workspace() {
                       </div>
 
                       {/* Actions */}
-                      <div className="pt-3 border-t border-[#e0e0e0] space-y-2">
+                      <div className="pt-4 border-t border-[#e0e0e0] space-y-2.5">
                         <div className="flex items-center gap-2">
                           <select
                             aria-label={`Select day for ${recipe.title}`}
@@ -556,7 +565,7 @@ export default function Workspace() {
                                 [recipe.id]: e.target.value,
                               }))
                             }
-                            className="px-2.5 py-2 rounded-[4px] border border-[#e0e0e0] bg-white text-xs font-semibold text-[#080808] focus:outline-none focus:border-[#146ef5] min-h-[44px]"
+                            className="px-3 h-[48px] rounded-[4px] border border-[#e0e0e0] bg-white text-xs font-semibold text-[#080808] focus:outline-none focus:border-[#146ef5]"
                           >
                             {DAYS_OF_WEEK.map((day) => (
                               <option key={day} value={day}>
@@ -568,7 +577,7 @@ export default function Workspace() {
                             type="button"
                             disabled={isBusy}
                             onClick={() => handleAddToWeeklyPlan(recipe)}
-                            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[4px] bg-[#146ef5] hover:bg-[#2f7bf6] disabled:opacity-50 text-white text-xs font-semibold transition-colors min-h-[44px]"
+                            className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 h-[48px] rounded-[4px] bg-[#146ef5] hover:bg-[#2f7bf6] disabled:opacity-50 text-white text-xs sm:text-sm font-medium transition-colors"
                           >
                             <CalendarPlus className="w-4 h-4" strokeWidth={1.75} />
                             <span>Add to Weekly Plan</span>
@@ -579,7 +588,7 @@ export default function Workspace() {
                           type="button"
                           disabled={isBusy || recipe.missing.length === 0}
                           onClick={() => handleSendMissingToList(recipe)}
-                          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[4px] border border-[#e0e0e0] bg-white hover:bg-[#fafafa] disabled:opacity-45 text-[#080808] text-xs font-semibold transition-colors min-h-[44px]"
+                          className="w-full inline-flex items-center justify-center gap-1.5 px-4 h-[44px] rounded-[4px] border border-[#e0e0e0] bg-white hover:bg-[#fafafa] disabled:opacity-45 text-[#080808] text-xs font-semibold transition-colors"
                         >
                           <ShoppingCart className="w-4 h-4" strokeWidth={1.75} />
                           <span>

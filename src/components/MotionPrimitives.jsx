@@ -20,19 +20,19 @@ const listVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.06,
-      delayChildren: 0.04,
+      staggerChildren: 0.05,
+      delayChildren: 0.03,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 14 },
+  hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.35,
+      duration: 0.32,
       ease: EDITORIAL_EASE,
     },
   },
@@ -62,12 +62,11 @@ export function StaggerItem({ children, className = '' }) {
 export function InteractiveCard({ children, className = '', onClick }) {
   return (
     <motion.div
-      whileHover={{ y: -4, scale: 1.01, rotateX: 0.8, rotateY: -0.8 }}
-      whileTap={{ scale: 0.99 }}
-      transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
+      whileHover={{ y: -2 }}
+      whileTap={{ scale: 0.995 }}
+      transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
       onClick={onClick}
-      style={{ transformPerspective: 1000 }}
-      className={`bg-white border border-[#e0e0e0] rounded-lg shadow-[0_4px_20px_-2px_rgba(0,0,0,0.06)] hover:shadow-2xl hover:border-[#146ef5]/40 transition-all duration-300 ${className}`}
+      className={`bg-white border border-[#e0e0e0] rounded-[8px] hover:border-[#080808]/35 transition-colors duration-200 ${className}`}
     >
       {children}
     </motion.div>

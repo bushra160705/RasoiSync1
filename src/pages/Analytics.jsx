@@ -30,7 +30,7 @@ import { DAYS_OF_WEEK } from '../data/recipes';
 import { usePantry } from '../context/PantryContext';
 import { FadeInUp, StaggerList, StaggerItem, InteractiveCard } from '../components/MotionPrimitives';
 
-const DONUT_COLORS = ['#10b981', '#f43f5e'];
+const DONUT_COLORS = ['#10b981', '#080808'];
 
 export default function Analytics() {
   const { mealPlans, shoppingList, loadingDb, dbError, refreshData, notify } = usePantry();
@@ -199,13 +199,13 @@ export default function Analytics() {
   const boughtCount = safeShoppingList.filter((i) => i?.bought).length;
 
   return (
-    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
       <FadeInUp className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e0e0e0] pb-6">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-[#146ef5]">
             Weekly Planner &amp; Insights
           </p>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#080808] mt-1">
+          <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#080808] mt-1">
             Schedule, Shopping List &amp; Zero-Waste Metrics
           </h1>
         </div>
@@ -213,7 +213,7 @@ export default function Analytics() {
           type="button"
           onClick={refreshData}
           disabled={loadingDb}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[4px] border border-[#e0e0e0] bg-white hover:bg-[#fafafa] text-sm font-semibold text-[#080808] min-h-[44px]"
+          className="inline-flex items-center justify-center gap-2 px-5 h-[48px] rounded-[4px] border border-[#e0e0e0] bg-white hover:bg-[#fafafa] text-sm font-medium text-[#080808] transition-colors"
         >
           <RefreshCw className={`w-4 h-4 ${loadingDb ? 'animate-spin' : ''}`} strokeWidth={1.75} />
           <span>Sync</span>
@@ -223,7 +223,7 @@ export default function Analytics() {
       {(dbError || actionError) && (
         <div
           role="alert"
-          className="rounded-lg border border-rose-500/25 bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-700 flex items-center gap-2"
+          className="rounded-[8px] border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm font-medium text-[#d92d20] flex items-center gap-2"
         >
           <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} />
           <span>{actionError || dbError}</span>
@@ -231,16 +231,16 @@ export default function Analytics() {
       )}
 
       {/* Smart Zero-Waste & Budget KPI Strip */}
-      <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <StaggerItem>
-          <InteractiveCard className="p-5 space-y-2">
+          <InteractiveCard className="p-6 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#080808]/60">
                 Pantry Match Coverage
               </span>
               <Percent className="w-4 h-4 text-[#146ef5]" strokeWidth={1.75} />
             </div>
-            <p className="text-3xl font-extrabold text-[#080808] tabular-nums">
+            <p className="font-display text-3xl font-extrabold text-[#080808] tabular-nums">
               {metrics.matchCoveragePct}%
             </p>
             <p className="text-xs text-[#080808]/55 tabular-nums">
@@ -250,14 +250,14 @@ export default function Analytics() {
         </StaggerItem>
 
         <StaggerItem>
-          <InteractiveCard className="p-5 space-y-2">
+          <InteractiveCard className="p-6 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#080808]/60">
                 Food Waste Prevented
               </span>
-              <Leaf className="w-4 h-4 text-emerald-600" strokeWidth={1.75} />
+              <Leaf className="w-4 h-4 text-[#10b981]" strokeWidth={1.75} />
             </div>
-            <p className="text-3xl font-extrabold text-[#080808] tabular-nums">
+            <p className="font-display text-3xl font-extrabold text-[#080808] tabular-nums">
               {metrics.wastePreventedKg} kg
             </p>
             <p className="text-xs text-[#080808]/55">
@@ -267,14 +267,14 @@ export default function Analytics() {
         </StaggerItem>
 
         <StaggerItem>
-          <InteractiveCard className="p-5 space-y-2">
+          <InteractiveCard className="p-6 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#080808]/60">
                 Money Saved vs. Takeout
               </span>
               <IndianRupee className="w-4 h-4 text-[#146ef5]" strokeWidth={1.75} />
             </div>
-            <p className="text-3xl font-extrabold text-[#080808] tabular-nums">
+            <p className="font-display text-3xl font-extrabold text-[#080808] tabular-nums">
               ₹{metrics.totalSavings.toLocaleString('en-IN')}
             </p>
             <p className="text-xs text-[#080808]/55 tabular-nums">
@@ -285,11 +285,11 @@ export default function Analytics() {
       </StaggerList>
 
       {/* Weekly Meal Planner + Auto Shopping List */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Weekly Meal Planner (Mon-Sun) */}
         <section className="lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-[#080808] flex items-center gap-2">
+            <h2 className="font-display text-lg font-bold text-[#080808] flex items-center gap-2">
               <CalendarDays className="w-5 h-5 text-[#146ef5]" strokeWidth={1.75} />
               <span>Weekly Meal Planner (Mon–Sun)</span>
             </h2>
@@ -303,14 +303,16 @@ export default function Analytics() {
           </div>
 
           {sortedMeals.length === 0 ? (
-            <div className="bg-[#fafafa] border border-[#e0e0e0] rounded-xl p-8 text-center space-y-3">
-              <p className="text-base font-bold text-[#080808]">No meals scheduled yet</p>
-              <p className="text-sm text-[#080808]/60">
+            <div className="bg-[#fafafa] border border-[#e0e0e0] rounded-[8px] p-10 text-center space-y-4">
+              <p className="font-display text-base font-bold text-[#080808]">
+                No meals scheduled yet
+              </p>
+              <p className="text-sm text-[#080808]/60 max-w-md mx-auto">
                 Select your pantry items in the Pantry Finder and add a recipe to any day.
               </p>
               <Link
                 to="/workspace"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[4px] bg-[#146ef5] hover:bg-[#2f7bf6] text-white text-sm font-semibold min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 px-6 h-[48px] rounded-[4px] bg-[#146ef5] hover:bg-[#2f7bf6] text-white text-sm font-medium transition-colors"
               >
                 <span>Open Pantry Finder</span>
               </Link>
@@ -324,11 +326,11 @@ export default function Analytics() {
                 return (
                   <div
                     key={meal.id}
-                    className="bg-white border border-[#e0e0e0] rounded-lg p-4 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    className="bg-white border border-[#e0e0e0] rounded-[8px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full px-2.5 py-0.5 text-xs font-semibold bg-[#fafafa] border border-[#e0e0e0] text-[#080808]">
+                        <span className="rounded-full px-3 py-0.5 text-xs font-semibold bg-[#fafafa] border border-[#e0e0e0] text-[#080808]">
                           {meal.day_of_week}
                         </span>
                         <span
@@ -346,7 +348,9 @@ export default function Analytics() {
                         </span>
                       </div>
 
-                      <h3 className="text-base font-bold text-[#080808]">{meal.recipe_title}</h3>
+                      <h3 className="font-display text-base font-bold text-[#080808]">
+                        {meal.recipe_title}
+                      </h3>
                       <p className="text-xs text-[#080808]/60 tabular-nums">
                         {meal.dietary_tag} &middot; Saves ₹{meal.estimated_savings_inr}
                       </p>
@@ -357,7 +361,7 @@ export default function Analytics() {
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleToggleMealStatus(meal)}
-                        className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-[4px] text-xs font-semibold border transition-colors min-h-[44px] ${
+                        className={`inline-flex items-center justify-center gap-1.5 px-4 h-[44px] rounded-[4px] text-xs font-medium border transition-colors ${
                           isCooked
                             ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/25 hover:bg-emerald-500/20'
                             : 'bg-[#146ef5] hover:bg-[#2f7bf6] text-white border-[#146ef5]'
@@ -387,7 +391,7 @@ export default function Analytics() {
         {/* Auto-Generated Missing Grocery Shopping List */}
         <section className="lg:col-span-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-lg font-bold text-[#080808] flex items-center gap-2">
+            <h2 className="font-display text-lg font-bold text-[#080808] flex items-center gap-2">
               <ShoppingCart className="w-5 h-5 text-[#146ef5]" strokeWidth={1.75} />
               <span>Missing Grocery List</span>
             </h2>
@@ -397,7 +401,7 @@ export default function Analytics() {
                 type="button"
                 disabled={clearingBought}
                 onClick={handleClearBought}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[4px] border border-rose-500/30 bg-rose-500/10 text-[#d92d20] hover:bg-rose-500/15 text-xs font-semibold min-h-[44px]"
+                className="inline-flex items-center gap-1.5 px-3.5 h-[44px] rounded-[4px] border border-rose-500/30 bg-rose-500/10 text-[#d92d20] hover:bg-rose-500/15 text-xs font-semibold"
               >
                 <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} />
                 <span>Clear Bought ({boughtCount})</span>
@@ -405,10 +409,12 @@ export default function Analytics() {
             )}
           </div>
 
-          <div className="bg-white border border-[#e0e0e0] rounded-xl p-4 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.06)]">
+          <div className="bg-white border border-[#e0e0e0] rounded-[8px] p-5">
             {safeShoppingList.length === 0 ? (
-              <div className="py-8 text-center space-y-1">
-                <p className="text-sm font-bold text-[#080808]">Shopping list is clear</p>
+              <div className="py-10 text-center space-y-1">
+                <p className="font-display text-sm font-bold text-[#080808]">
+                  Shopping list is clear
+                </p>
                 <p className="text-xs text-[#080808]/60">
                   Send missing ingredients from any recipe card in the Pantry Finder.
                 </p>
@@ -428,7 +434,7 @@ export default function Analytics() {
                         <span
                           className={`w-5 h-5 rounded-[4px] border flex items-center justify-center shrink-0 transition-colors ${
                             item.bought
-                              ? 'bg-emerald-600 border-emerald-600 text-white'
+                              ? 'bg-[#10b981] border-[#10b981] text-white'
                               : 'bg-white border-[#e0e0e0]'
                           }`}
                         >
@@ -452,7 +458,7 @@ export default function Analytics() {
                         className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold border shrink-0 ${
                           item.bought
                             ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/25'
-                            : 'bg-rose-500/10 text-rose-700 border-rose-500/25'
+                            : 'bg-rose-500/10 text-[#d92d20] border-rose-500/25'
                         }`}
                       >
                         {item.bought ? 'Bought' : 'Needed'}
@@ -467,13 +473,17 @@ export default function Analytics() {
       </div>
 
       {/* Recharts Smart Zero-Waste & Budget Analysis */}
-      <section className="space-y-4">
-        <h2 className="text-lg font-bold text-[#080808]">Zero-Waste &amp; Savings Breakdown</h2>
+      <section className="space-y-6">
+        <h2 className="font-display text-xl font-bold text-[#080808]">
+          Zero-Waste &amp; Savings Breakdown
+        </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white border border-[#e0e0e0] rounded-xl p-5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.06)] space-y-4 min-w-0">
+          <div className="bg-white border border-[#e0e0e0] rounded-[8px] p-6 space-y-4 min-w-0">
             <div>
-              <h3 className="text-sm font-bold text-[#080808]">Weekly Takeout Savings (₹)</h3>
+              <h3 className="font-display text-sm font-bold text-[#080808]">
+                Weekly Takeout Savings (₹)
+              </h3>
               <p className="text-xs text-[#080808]/55">
                 Estimated savings per day from home-cooked planned meals
               </p>
@@ -487,7 +497,7 @@ export default function Analytics() {
                   <Tooltip
                     formatter={(val) => [`₹${val}`, 'Savings']}
                     contentStyle={{
-                      borderRadius: '8px',
+                      borderRadius: '4px',
                       border: '1px solid #e0e0e0',
                       fontSize: '12px',
                     }}
@@ -498,9 +508,11 @@ export default function Analytics() {
             </div>
           </div>
 
-          <div className="bg-white border border-[#e0e0e0] rounded-xl p-5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.06)] space-y-4 min-w-0">
+          <div className="bg-white border border-[#e0e0e0] rounded-[8px] p-6 space-y-4 min-w-0">
             <div>
-              <h3 className="text-sm font-bold text-[#080808]">Pantry Match Coverage Ratio</h3>
+              <h3 className="font-display text-sm font-bold text-[#080808]">
+                Pantry Match Coverage Ratio
+              </h3>
               <p className="text-xs text-[#080808]/55">
                 Ingredients already in your kitchen vs. missing items across planned meals
               </p>
@@ -529,7 +541,7 @@ export default function Analytics() {
                     </Pie>
                     <Tooltip
                       contentStyle={{
-                        borderRadius: '8px',
+                        borderRadius: '4px',
                         border: '1px solid #e0e0e0',
                         fontSize: '12px',
                       }}

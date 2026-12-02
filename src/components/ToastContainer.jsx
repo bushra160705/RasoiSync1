@@ -20,9 +20,9 @@ export default function ToastContainer() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.96 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className={`pointer-events-auto rounded-lg border px-4 py-3 shadow-lg bg-white flex items-center justify-between gap-3 ${
+              className={`pointer-events-auto rounded-[8px] border px-4 py-3 bg-white flex items-center justify-between gap-3 ${
                 isError
-                  ? 'border-rose-500/30 text-[#d92d20]'
+                  ? 'border-[#d92d20]/40 text-[#d92d20]'
                   : 'border-[#e0e0e0] text-[#080808]'
               }`}
             >
