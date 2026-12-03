@@ -14,7 +14,10 @@ import {
   Leaf,
   Utensils,
   Sparkles,
-  CheckCircle2,
+  UtensilsCrossed,
+  Soup,
+  Sprout,
+  Zap,
 } from 'lucide-react';
 import { usePantry } from '../context/PantryContext';
 import { StaggerList, StaggerItem, InteractiveCard } from '../components/MotionPrimitives';
@@ -26,76 +29,92 @@ const BLENDY_SLIDES = [
     id: 'quick-hostel',
     tabLabel: 'Quick Hostel 15-Min',
     bgHex: '#B4D58A',
+    pillBg: 'bg-[#EEF6E2]',
+    badgeBg: 'bg-[#B4D58A]/25',
     displayTop: 'QUICK',
     displayBottom: '15 MIN',
     dishTitle: '15-Min Egg Fried Rice',
     dishTag: 'Hostel One-Pot',
     cookTime: '12 mins',
+    calories: '420 kcal',
+    protein: '22g protein',
     savings: '₹150 saved',
+    HeroIcon: UtensilsCrossed,
     summary: 'Kettle-friendly fried rice tossed with scrambled eggs, garlic, and crisp capsicum.',
     floatingBadges: [
-      { label: 'Rice', icon: Utensils, pos: 'md:top-6 md:left-6 lg:left-12', duration: 3.4, delay: 0 },
-      { label: 'Eggs', icon: Flame, pos: 'md:top-10 md:right-8 lg:right-14', duration: 3.9, delay: 0.4 },
+      { label: 'Rice', icon: Utensils, pos: 'md:top-6 md:left-6 lg:left-14', duration: 3.4, delay: 0 },
+      { label: 'Eggs', icon: Flame, pos: 'md:top-10 md:right-8 lg:right-16', duration: 3.9, delay: 0.4 },
       { label: 'Garlic', icon: Sparkles, pos: 'md:bottom-20 md:left-8 lg:left-16', duration: 4.2, delay: 0.7 },
-      { label: 'Capsicum', icon: Leaf, pos: 'md:bottom-24 md:right-6 lg:right-12', duration: 3.6, delay: 0.2 },
-      { label: 'Onion', icon: CheckCircle2, pos: 'hidden lg:inline-flex lg:top-1/2 lg:left-4', duration: 4.5, delay: 0.9 },
+      { label: 'Capsicum', icon: Leaf, pos: 'md:bottom-24 md:right-6 lg:right-14', duration: 3.6, delay: 0.2 },
     ],
   },
   {
     id: 'high-protein',
     tabLabel: 'High-Protein Bowls',
     bgHex: '#F3DA8A',
+    pillBg: 'bg-[#FDF6DE]',
+    badgeBg: 'bg-[#F3DA8A]/35',
     displayTop: 'PROTEIN',
     displayBottom: '',
     dishTitle: 'Paneer Bhurji Protein Wrap',
     dishTag: 'High-Protein',
     cookTime: '15 mins',
+    calories: '490 kcal',
+    protein: '31g protein',
     savings: '₹185 saved',
+    HeroIcon: Flame,
     summary: 'Spiced crumbled paneer folded with onion, tomato, and capsicum in toasted bread.',
     floatingBadges: [
       { label: 'Paneer', icon: Flame, pos: 'md:top-8 md:left-8 lg:left-14', duration: 3.5, delay: 0.1 },
-      { label: 'Spinach', icon: Leaf, pos: 'md:top-6 md:right-6 lg:right-12', duration: 4.1, delay: 0.5 },
-      { label: 'Tomato', icon: Sparkles, pos: 'md:bottom-24 md:left-6 lg:left-12', duration: 3.8, delay: 0.3 },
-      { label: 'Bread', icon: Utensils, pos: 'md:bottom-20 md:right-10 lg:right-16', duration: 4.3, delay: 0.8 },
-      { label: 'Curd', icon: CheckCircle2, pos: 'hidden lg:inline-flex lg:top-1/2 lg:right-4', duration: 3.7, delay: 0.6 },
+      { label: 'Spinach', icon: Leaf, pos: 'md:top-6 md:right-6 lg:right-14', duration: 4.1, delay: 0.5 },
+      { label: 'Tomato', icon: Sparkles, pos: 'md:bottom-24 md:left-6 lg:left-14', duration: 3.8, delay: 0.3 },
+      { label: 'Curd', icon: Utensils, pos: 'md:bottom-20 md:right-10 lg:right-16', duration: 4.3, delay: 0.8 },
     ],
   },
   {
     id: 'zero-waste',
     tabLabel: 'Zero-Waste Leftovers',
     bgHex: '#C2B0DC',
+    pillBg: 'bg-[#F1ECF8]',
+    badgeBg: 'bg-[#C2B0DC]/30',
     displayTop: 'RESCUE',
     displayBottom: '',
     dishTitle: 'Zero-Waste Veg Pulao',
     dishTag: 'Pure Veg',
     cookTime: '25 mins',
+    calories: '380 kcal',
+    protein: '12g protein',
     savings: '₹170 saved',
+    HeroIcon: Sprout,
     summary: 'Turn yesterday’s rice and spare potatoes into an aromatic one-pot weekday meal.',
     floatingBadges: [
       { label: 'Potato', icon: Leaf, pos: 'md:top-6 md:left-10 lg:left-16', duration: 3.6, delay: 0.2 },
-      { label: 'Rice', icon: Utensils, pos: 'md:top-12 md:right-6 lg:right-12', duration: 4.0, delay: 0.6 },
-      { label: 'Capsicum', icon: Sparkles, pos: 'md:bottom-20 md:left-6 lg:left-12', duration: 3.5, delay: 0.1 },
-      { label: 'Onion', icon: Flame, pos: 'md:bottom-24 md:right-8 lg:right-14', duration: 4.4, delay: 0.7 },
-      { label: 'Tomato', icon: CheckCircle2, pos: 'hidden lg:inline-flex lg:top-1/2 lg:left-4', duration: 3.9, delay: 0.4 },
+      { label: 'Rice', icon: Utensils, pos: 'md:top-12 md:right-6 lg:right-14', duration: 4.0, delay: 0.6 },
+      { label: 'Capsicum', icon: Sparkles, pos: 'md:bottom-20 md:left-6 lg:left-14', duration: 3.5, delay: 0.1 },
+      { label: 'Onion', icon: Flame, pos: 'md:bottom-24 md:right-8 lg:right-16', duration: 4.4, delay: 0.7 },
     ],
   },
   {
     id: 'one-pot',
     tabLabel: 'One-Pot Comfort',
     bgHex: '#F2AFC0',
+    pillBg: 'bg-[#FCEBF0]',
+    badgeBg: 'bg-[#F2AFC0]/30',
     displayTop: 'ONE-POT',
     displayBottom: '',
     dishTitle: 'One-Pot Dal Khichdi',
     dishTag: 'Hostel One-Pot',
     cookTime: '25 mins',
+    calories: '410 kcal',
+    protein: '18g protein',
     savings: '₹165 saved',
+    HeroIcon: Soup,
     summary: 'Warming yellow dal and rice simmered with garlic and tomato for minimal cleanup.',
     floatingBadges: [
-      { label: 'Dal', icon: Flame, pos: 'md:top-8 md:left-6 lg:left-12', duration: 3.7, delay: 0.1 },
+      { label: 'Dal', icon: Flame, pos: 'md:top-8 md:left-6 lg:left-14', duration: 3.7, delay: 0.1 },
       { label: 'Rice', icon: Utensils, pos: 'md:top-6 md:right-10 lg:right-16', duration: 4.2, delay: 0.5 },
       { label: 'Garlic', icon: Sparkles, pos: 'md:bottom-24 md:left-10 lg:left-16', duration: 3.5, delay: 0.3 },
-      { label: 'Curd', icon: Leaf, pos: 'md:bottom-20 md:right-6 lg:right-12', duration: 4.1, delay: 0.8 },
-      { label: 'Tomato', icon: CheckCircle2, pos: 'hidden lg:inline-flex lg:top-1/2 lg:right-4', duration: 3.8, delay: 0.4 },
+      { label: 'Curd', icon: Leaf, pos: 'md:bottom-20 md:right-6 lg:right-14', duration: 4.1, delay: 0.8 },
     ],
   },
 ];
@@ -161,6 +180,7 @@ export default function Home() {
   };
 
   const currentSlide = BLENDY_SLIDES[activeIndex];
+  const HeroIcon = currentSlide.HeroIcon;
   const pendingGroceries = safeShoppingList.filter((item) => !item?.bought).length;
   const totalSavings = safeMealPlans.reduce(
     (sum, item) => sum + (Number(item?.estimated_savings_inr) || 0),
@@ -240,7 +260,7 @@ export default function Home() {
         </div>
 
         {/* Full-Bleed Pastel Wipe Stage */}
-        <div className="relative min-h-[540px] sm:min-h-[580px] lg:min-h-[620px] w-full overflow-hidden">
+        <div className="relative min-h-[560px] sm:min-h-[600px] lg:min-h-[640px] w-full overflow-hidden">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={currentSlide.id}
@@ -255,7 +275,7 @@ export default function Home() {
                 clipPath: direction >= 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)',
               }}
               transition={{ duration: 0.58, ease: WIPE_EASE }}
-              className="relative min-h-[540px] sm:min-h-[580px] lg:min-h-[620px] w-full flex flex-col justify-between px-4 sm:px-6 lg:px-8 py-8 sm:py-10"
+              className="relative min-h-[560px] sm:min-h-[600px] lg:min-h-[640px] w-full flex flex-col justify-between px-4 sm:px-6 lg:px-8 py-8 sm:py-10"
             >
               {/* Giant White Background Display Typography */}
               <div
@@ -272,9 +292,8 @@ export default function Home() {
                 )}
               </div>
 
-              {/* Center Stage: Floating Ingredient Badges + Centered Focal Card */}
+              {/* Center Stage: Floating Pastel Ingredient Badges + Editorial Focal Card */}
               <div className="relative z-10 max-w-5xl w-full mx-auto flex-1 flex flex-col items-center justify-center py-6">
-                {/* Floating Ingredient Badges (Desktop/Tablet positioned around card) */}
                 {currentSlide.floatingBadges.map((badge) => {
                   const Icon = badge.icon;
                   return (
@@ -287,7 +306,7 @@ export default function Home() {
                         repeat: Infinity,
                         ease: 'easeInOut',
                       }}
-                      className={`hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#e0e0e0] text-xs font-semibold text-[#080808] absolute ${badge.pos}`}
+                      className={`hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full ${currentSlide.pillBg} border border-[#e0e0e0] text-xs font-semibold text-[#080808] absolute ${badge.pos}`}
                     >
                       <Icon className="w-3.5 h-3.5 text-[#146ef5]" strokeWidth={1.75} />
                       <span>{badge.label}</span>
@@ -295,12 +314,12 @@ export default function Home() {
                   );
                 })}
 
-                {/* Centered Focal Recipe Card */}
+                {/* Centered Editorial Recipe Showcase Card */}
                 <motion.div
                   initial={{ opacity: 0, y: 18, scale: 0.97 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ duration: 0.45, delay: 0.12, ease: WIPE_EASE }}
-                  className="w-full max-w-md bg-white border border-[#e0e0e0] rounded-[8px] p-6 sm:p-7 space-y-4"
+                  className="w-full max-w-md bg-white border border-[#e0e0e0] rounded-[8px] p-6 sm:p-7 space-y-5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="rounded-full px-3 py-1 text-xs font-semibold bg-[#fafafa] border border-[#e0e0e0] text-[#080808]">
@@ -312,21 +331,52 @@ export default function Home() {
                     </span>
                   </div>
 
-                  <div className="space-y-2">
-                    <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#080808] leading-tight">
-                      {currentSlide.dishTitle}
-                    </h1>
-                    <p className="text-sm text-[#080808]/70 leading-relaxed">
-                      {currentSlide.summary}
-                    </p>
+                  {/* Circular Culinary Visual Badge + Title */}
+                  <div className="flex items-center gap-4">
+                    <div
+                      className={`w-16 h-16 rounded-full ${currentSlide.badgeBg} border border-[#e0e0e0] flex items-center justify-center shrink-0`}
+                    >
+                      <div className="w-11 h-11 rounded-full bg-white border border-[#e0e0e0] flex items-center justify-center text-[#080808]">
+                        <HeroIcon className="w-5 h-5" strokeWidth={1.75} />
+                      </div>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#080808]/50">
+                        Featured Recipe
+                      </p>
+                      <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#080808] leading-tight">
+                        {currentSlide.dishTitle}
+                      </h1>
+                    </div>
                   </div>
 
-                  {/* Mobile-only compact ingredient pills */}
+                  <p className="text-sm text-[#080808]/70 leading-relaxed">
+                    {currentSlide.summary}
+                  </p>
+
+                  {/* Calorie & Protein Stats */}
+                  <div className="grid grid-cols-2 gap-3 pt-1">
+                    <div className="rounded-[4px] bg-[#fafafa] border border-[#e0e0e0] px-3 py-2">
+                      <p className="text-[11px] font-medium text-[#080808]/55">Energy</p>
+                      <p className="text-sm font-bold text-[#080808] tabular-nums">
+                        {currentSlide.calories}
+                      </p>
+                    </div>
+                    <div className="rounded-[4px] bg-[#fafafa] border border-[#e0e0e0] px-3 py-2">
+                      <p className="text-[11px] font-medium text-[#080808]/55">Macros</p>
+                      <p className="text-sm font-bold text-[#080808] tabular-nums inline-flex items-center gap-1">
+                        <Zap className="w-3.5 h-3.5 text-[#146ef5]" strokeWidth={1.75} />
+                        {currentSlide.protein}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Mobile-only compact pastel ingredient pills */}
                   <div className="flex md:hidden flex-wrap gap-1.5">
-                    {currentSlide.floatingBadges.slice(0, 4).map((badge) => (
+                    {currentSlide.floatingBadges.map((badge) => (
                       <span
                         key={badge.label}
-                        className="rounded-full px-2.5 py-1 text-xs font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/25"
+                        className={`rounded-full px-3 py-1 text-xs font-semibold ${currentSlide.pillBg} text-[#080808] border border-[#e0e0e0]`}
                       >
                         {badge.label}
                       </span>

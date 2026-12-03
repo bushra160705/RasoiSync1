@@ -24,7 +24,6 @@ import {
   Check,
   RefreshCw,
   ArrowRight,
-  AlertCircle,
 } from 'lucide-react';
 import { DAYS_OF_WEEK } from '../data/recipes';
 import { usePantry } from '../context/PantryContext';
@@ -33,10 +32,19 @@ import { FadeInUp, StaggerList, StaggerItem, InteractiveCard } from '../componen
 const DONUT_COLORS = ['#10b981', '#080808'];
 
 export default function Analytics() {
-  const { mealPlans, shoppingList, loadingDb, dbError, refreshData, notify } = usePantry();
+  const {
+    mealPlans,
+    shoppingList,
+    loadingDb,
+    refreshData,
+    toggleMealStatus,
+    deleteMealPlan,
+    toggleShoppingBought,
+    clearBoughtItems,
+    notify,
+  } = usePantry();
   const [busyId, setBusyId] = useState(null);
   const [clearingBought, setClearingBought] = useState(false);
-  const [actionError, setActionError] = useState('');
 
   const safeMealPlans = useMemo(() => (Array.isArray(mealPlans) ? mealPlans : []), [mealPlans]);
   const safeShoppingList = useMemo(
@@ -45,26 +53,10 @@ export default function Analytics() {
   );
 
   const handleToggleMealStatus = async (meal) => {
-    const nextStatus = meal.status === 'Cooked' ? 'Planned' : 'Cooked';
     setBusyId(`meal-${meal.id}`);
-    setActionError('');
     try {
-      const res = await fetch('/api/items', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'meal_plan',
-          id: meal.id,
-          status: nextStatus,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || `Failed to update meal status (${res.status}).`);
-      await refreshData();
+      const nextStatus = await toggleMealStatus(meal);
       notify('success', `Marked "${meal.recipe_title}" as ${nextStatus}.`);
-    } catch (err) {
-      setActionError(err.message);
-      notify('error', err.message);
     } finally {
       setBusyId(null);
     }
@@ -72,18 +64,9 @@ export default function Analytics() {
 
   const handleDeleteMeal = async (id) => {
     setBusyId(`meal-${id}`);
-    setActionError('');
     try {
-      const res = await fetch(`/api/items?type=meal_plan&id=${id}`, {
-        method: 'DELETE',
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || `Failed to delete meal (${res.status}).`);
-      await refreshData();
+      await deleteMealPlan(id);
       notify('success', 'Removed meal from weekly planner.');
-    } catch (err) {
-      setActionError(err.message);
-      notify('error', err.message);
     } finally {
       setBusyId(null);
     }
@@ -91,29 +74,14 @@ export default function Analytics() {
 
   const handleToggleBought = async (item) => {
     setBusyId(`shop-${item.id}`);
-    setActionError('');
     try {
-      const res = await fetch('/api/items', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'shopping_item',
-          id: item.id,
-          bought: !item.bought,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || `Failed to update shopping item (${res.status}).`);
-      await refreshData();
+      const nextBought = await toggleShoppingBought(item);
       notify(
         'success',
-        !item.bought
+        nextBought
           ? `Checked off "${item.ingredient_name}".`
           : `Unchecked "${item.ingredient_name}".`
       );
-    } catch (err) {
-      setActionError(err.message);
-      notify('error', err.message);
     } finally {
       setBusyId(null);
     }
@@ -121,18 +89,9 @@ export default function Analytics() {
 
   const handleClearBought = async () => {
     setClearingBought(true);
-    setActionError('');
     try {
-      const res = await fetch('/api/items?type=shopping_item&clearBought=true', {
-        method: 'DELETE',
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || `Failed to clear bought items (${res.status}).`);
-      await refreshData();
+      await clearBoughtItems();
       notify('success', 'Cleared bought items from shopping list.');
-    } catch (err) {
-      setActionError(err.message);
-      notify('error', err.message);
     } finally {
       setClearingBought(false);
     }
@@ -219,16 +178,6 @@ export default function Analytics() {
           <span>Sync</span>
         </button>
       </FadeInUp>
-
-      {(dbError || actionError) && (
-        <div
-          role="alert"
-          className="rounded-[8px] border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm font-medium text-[#d92d20] flex items-center gap-2"
-        >
-          <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-          <span>{actionError || dbError}</span>
-        </div>
-      )}
 
       {/* Smart Zero-Waste & Budget KPI Strip */}
       <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-6">
